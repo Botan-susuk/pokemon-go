@@ -33,7 +33,7 @@ def new_pokemon():
       p_types.append(db.session.get(Type, id))
      
     query = db.select(Pokemon).where(Pokemon.name == name)
-    pokemon = db.session.scalar(query) 
+    pokemon = db.session.scalars(query).all()
     if pokemon:
       flash(f'Pokemon {name} already exist!!', 'warning')
       return redirect(url_for('pokemon.new_pokemon'))
