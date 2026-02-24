@@ -9,3 +9,8 @@ def index():
     page = request.args.get('page')
     pokemons = db.paginate(db.select(Pokemon), per_page=4, page=page)
     return render_template('core/index.html', title='Home Page',pokemons=pokemons)
+
+@core_bp.route('/<int:id>/detail')
+def detail(id):
+  pokemon = db.session.get(Pokemon, id)
+  return render_template('core/pokemon_detail.html', title='Pokemon Detail Page', pokemon=pokemon)
